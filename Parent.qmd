@@ -1,0 +1,91 @@
+---
+title: "Set up directory structure"
+format: html
+by: "YogiBud"
+date: "2026-05-5"
+---
+
+# set up directory structure
+
+```{bash makdirs}
+
+directories=(
+    misc
+    input/internal_datasets
+    input/external_datasets
+    analysis_modules/Global_helper_functions.R
+    analysis_modules/Raw_process_qc/Helper_functions.R
+    analysis_modules/Raw_process_qc/1_Internal_data.qmd
+    analysis_modules/Raw_process_qc/2_External_data.qmd
+    analysis_modules/Raw_process_qc/3_Make_figures.qmd
+    analysis_modules/Merge_and_integrate/Helper_functions.R
+    analysis_modules/Merge_and_integrate/1_Merge_and_integrate.qmd
+    analysis_modules/Merge_and_integrate/2_Make_figures.qmd
+    analysis_modules/Annotate_cell_types/Helper_functions.R
+    analysis_modules/Annotate_cell_types/1_Annotate_cell_types.qmd
+    analysis_modules/Annotate_cell_types/2_Make_figures.qmd
+    analysis_modules/DEGS_and_GSEA/Helper_functions.R
+    analysis_modules/DEGS_and_GSEA/1_DEGS_and_GSEA.qmd
+    analysis_modules/DEGS_and_GSEA/2_Make_figures.qmd
+    analysis_modules/Regulon_analysis/Helper_functions.R
+    analysis_modules/Regulon_analysis/1_Regulon_analysis.qmd
+    analysis_modules/Regulon_analysis/2_Make_figures.qmd
+    analysis_modules/Cell_cell_communication/Helper_functions.R
+    analysis_modules/Cell_cell_communication/1_Cell_cell_communication.qmd
+    analysis_modules/Cell_cell_communication/2_Make_figures.qmd
+    analysis_modules/Trajectory_analysis/Helper_functions.R
+    analysis_modules/Trajectory_analysis/1_Trajectory_analysis.qmd
+    analysis_modules/Trajectory_analysis/2_Make_figures.qmd
+    analysis_modules/Spatial_analysis/Helper_functions.R
+    analysis_modules/Spatial_analysis/1_Spatial_analysis.qmd
+    analysis_modules/Spatial_analysis/2_Make_figures.qmd
+    analysis_modules/Collaboration_analysis/Helper_functions.R
+    analysis_modules/Collaboration_analysis/1_Collaboration_analysis.qmd
+    analysis_modules/Collaboration_analysis/2_Make_figures.qmd
+    analysis_modules/Ryan_wants_it_now/Helper_functions.R
+    analysis_modules/Ryan_wants_it_now/1_Ryan_wants_it_now.qmd
+    analysis_modules/Ryan_wants_it_now/2_Make_figures.qmd
+    output/Raw_process_qc/figures
+    output/Raw_process_qc/tables
+    output/Raw_process_qc/R_objects
+    output/Merge_and_integrate/figures
+    output/Merge_and_integrate/tables
+    output/Merge_and_integrate/R_objects
+    output/Annotate_cell_types/figures
+    output/Annotate_cell_types/tables
+    output/Annotate_cell_types/R_objects
+    output/DEGS_and_GSEA/figures
+    output/DEGS_and_GSEA/tables
+    output/DEGS_and_GSEA/R_objects
+    output/Regulon_analysis/figures
+    output/Regulon_analysis/tables
+    output/Regulon_analysis/R_objects
+    output/Cell_cell_communication/figures
+    output/Cell_cell_communication/tables
+    output/Cell_cell_communication/R_objects
+    output/Trajectory_analysis/figures
+    output/Trajectory_analysis/tables
+    output/Trajectory_analysis/R_objects
+    output/Spatial_analysis/figures
+    output/Spatial_analysis/tables
+    output/Spatial_analysis/R_objects
+    output/Collaboration_analysis/figures
+    output/Collaboration_analysis/tables
+    output/Collaboration_analysis/R_objects
+    output/Ryan_wants_it_now/figures
+    output/Ryan_wants_it_now/tables
+    output/Ryan_wants_it_now/R_objects
+)
+
+for item in "${directories[@]}"; do
+    if [[ "$item" == *.* ]]; then
+        mkdir -p "$(dirname "$item")"
+        touch "$item"
+    else
+        if [ ! -d "$item" ]; then
+            mkdir -p "$item"
+        fi
+    fi
+done
+
+```
